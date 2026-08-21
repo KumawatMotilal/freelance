@@ -1,1 +1,298 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumawat Motilal — Freelance Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F6F9FD;
+    --navy:#0B2545;
+    --navy-2:#12345C;
+    --accent:#2563EB;
+    --accent-soft:#EAF1FE;
+    --warm:#F97316;
+    --warm-soft:#FFF1E6;
+    --border:#E4E9F0;
+    --text:#1B2430;
+    --text-muted:#5B6472;
+    --text-faint:#8993A4;
+    --radius:12px;
+    --font-display:'Sora', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  body{background:var(--bg); color:var(--text); font-family:var(--font-body); line-height:1.65; overflow-x:hidden;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--warm); color:#fff;}
+  :focus-visible{outline:2px solid var(--warm); outline-offset:3px; border-radius:4px;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+  img{display:block; max-width:100%;}
+
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1100px; margin:0 auto; padding:18px 32px; display:flex; align-items:center; justify-content:space-between;}
+  .nav-logo{font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--navy);}
+  .nav-links{display:flex; gap:28px; align-items:center;}
+  .nav-links a{font-size:14px; color:var(--text-muted); font-weight:500; transition:color 0.2s;}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-cta{background:var(--warm); color:#fff; padding:9px 18px; border-radius:6px; font-size:13.5px; font-weight:600; transition:background 0.2s;}
+  .nav-cta:hover{background:#EA6A0D;}
+
+  /* HERO */
+  .hero{padding:100px 0 88px; position:relative;}
+  .hero-blob{position:absolute; top:-140px; right:-180px; width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle, rgba(249,115,22,0.10), rgba(37,99,235,0.06) 60%, transparent 72%); z-index:0; pointer-events:none;}
+  .hero-inner{position:relative; z-index:1; max-width:760px;}
+  .eyebrow{font-size:13px; font-weight:700; color:var(--warm); letter-spacing:0.6px; text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:9px;}
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--warm); border-radius:2px;}
+  .hero h1{font-family:var(--font-display); font-weight:800; font-size:clamp(34px,5.4vw,58px); line-height:1.1; letter-spacing:-1.2px; color:var(--navy); margin-bottom:22px;}
+  .hero h1 .hl{color:var(--warm);}
+  .hero-sub{font-size:17px; color:var(--text-muted); max-width:640px; margin-bottom:38px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:52px;}
+  .btn{font-size:14.5px; font-weight:600; padding:14px 26px; border-radius:8px; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;}
+  .btn-warm{background:var(--warm); color:#fff;}
+  .btn-warm:hover{background:#EA6A0D; transform:translateY(-1px); box-shadow:0 10px 24px rgba(249,115,22,0.28);}
+  .btn-navy{background:var(--navy); color:#fff;}
+  .btn-navy:hover{background:var(--navy-2); transform:translateY(-1px);}
+  .btn-ghost{border:1.5px solid var(--border); color:var(--navy);}
+  .btn-ghost:hover{border-color:var(--navy);}
+
+  .trust-row{display:flex; gap:32px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:24px;}
+  .trust-item .t-num{font-family:var(--font-display); font-size:24px; font-weight:800; color:var(--navy);}
+  .trust-item .t-label{font-size:12px; color:var(--text-faint); font-weight:600; text-transform:uppercase; letter-spacing:0.4px; margin-top:2px;}
+
+  section{padding:0;}
+  .section-band{padding:80px 0;}
+  .section-band.soft{background:var(--bg-soft);}
+  .section-head{margin-bottom:44px; max-width:640px;}
+  .section-title{font-family:var(--font-display); font-size:clamp(26px,3.2vw,34px); font-weight:700; color:var(--navy); letter-spacing:-0.5px;}
+  .section-sub{color:var(--text-muted); margin-top:10px; font-size:14.5px;}
+
+  /* Services */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .svc-card{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:26px; transition:transform 0.25s, box-shadow 0.25s;}
+  .svc-card:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(11,37,69,0.10); border-color:#D6DEEA;}
+  .svc-icon{width:44px; height:44px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:15px; margin-bottom:16px;}
+  .svc-card h3{font-family:var(--font-display); font-size:16.5px; font-weight:700; color:var(--navy); margin-bottom:8px;}
+  .svc-card p{font-size:13.5px; color:var(--text-muted);}
+
+  /* Why me */
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .why-item{display:flex; gap:14px; background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:20px;}
+  .why-num{font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--warm); flex-shrink:0;}
+  .why-item h4{font-family:var(--font-display); font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:4px;}
+  .why-item p{font-size:13px; color:var(--text-muted);}
+
+  /* Process */
+  .process-row{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .proc-card{position:relative; padding-top:8px;}
+  .proc-step{font-family:var(--font-display); font-size:34px; font-weight:800; color:var(--accent-soft); -webkit-text-stroke:1.5px var(--accent); color:transparent; margin-bottom:10px;}
+  .proc-card h4{font-family:var(--font-display); font-size:15px; font-weight:700; color:var(--navy); margin-bottom:6px;}
+  .proc-card p{font-size:13px; color:var(--text-muted);}
+
+  /* Final CTA */
+  .cta-band{background:linear-gradient(150deg, var(--navy) 0%, var(--navy-2) 100%); color:#fff; padding:88px 0; text-align:center; position:relative; overflow:hidden;}
+  .cta-band::before{content:''; position:absolute; top:-100px; left:-100px; width:320px; height:320px; border-radius:50%; background:rgba(249,115,22,0.12);}
+  .cta-band::after{content:''; position:absolute; bottom:-120px; right:-100px; width:360px; height:360px; border-radius:50%; background:rgba(37,99,235,0.14);}
+  .cta-inner{position:relative; z-index:1;}
+  .cta-band h2{font-family:var(--font-display); font-size:clamp(28px,4.4vw,44px); font-weight:800; letter-spacing:-1px; margin-bottom:16px;}
+  .cta-band h2 .hl{color:var(--warm);}
+  .cta-band p{color:rgba(255,255,255,0.75); max-width:480px; margin:0 auto 34px; font-size:15.5px;}
+  .cta-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  footer.foot{text-align:center; padding:26px 0; font-size:12.5px; color:var(--text-faint); background:var(--bg-soft);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  @media (max-width:900px){
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .process-row{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .why-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+    .process-row{grid-template-columns:1fr;}
+    .trust-row{gap:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Kumawat Motilal</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Me</a>
+      <a href="#process">Process</a>
+      <a href="https://kumawatmotilal.github.io/portfolio/">Portfolio</a>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-blob"></div>
+      <div class="hero-inner">
+        <div class="eyebrow">Available for freelance projects</div>
+        <h1>Have a dream for your project?<br><span class="hl">Let's make it real.</span></h1>
+        <p class="hero-sub">I'm a full-stack developer who delivers with precision and passion — Magento 2, Laravel, Core PHP, Next.js, React, and WordPress. Whatever you're building, I bring it from idea to a live, working product.</p>
+        <div class="hero-ctas">
+          <a href="mailto:kumawatmotilal0035@gmail.com" class="btn btn-warm">Start Your Project →</a>
+          <a href="https://kumawatmotilal.github.io/portfolio/" class="btn btn-ghost">See My Work</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><div class="t-num">3+</div><div class="t-label">Years Experience</div></div>
+          <div class="trust-item"><div class="t-num">9+</div><div class="t-label">Projects Delivered</div></div>
+          <div class="trust-item"><div class="t-num">6</div><div class="t-label">Core Technologies</div></div>
+          <div class="trust-item"><div class="t-num">AAA</div><div class="t-label">WCAG Accessibility</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band soft" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What I Build</div>
+        <h2 class="section-title">Services</h2>
+        <p class="section-sub">End-to-end development — architecture, backend logic, frontend, APIs, and deployment.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="svc-card">
+          <div class="svc-icon">M2</div>
+          <h3>Magento 2 Development</h3>
+          <p>Custom modules, multi-store setup, checkout & cart logic, performance tuning, and full store migrations.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">Lv</div>
+          <h3>Laravel Development</h3>
+          <p>Custom backend systems, APIs, admin panels, and database-driven applications built for scale.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">Php</div>
+          <h3>Core PHP</h3>
+          <p>Custom-built websites and tools from scratch, no framework overhead — fast, lightweight, and precise.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">Nx</div>
+          <h3>Next.js Development</h3>
+          <p>Modern, fast, SEO-friendly web apps with server-side rendering and clean component architecture.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">Rx</div>
+          <h3>React Development</h3>
+          <p>Interactive, responsive front-ends and dashboards, connected to real APIs and real data.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">Wp</div>
+          <h3>WordPress Development</h3>
+          <p>Custom themes, plugin development, and full site builds tailored to your business needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Why Work With Me</div>
+        <h2 class="section-title">Delivered with precision and passion</h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div><h4>End-to-end ownership</h4><p>From architecture to production deployment — I own the full lifecycle, not just a slice of it.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div><h4>API-first thinking</h4><p>Strong hands-on experience integrating and building REST APIs and third-party services.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div><h4>Handles multiple projects</h4><p>Comfortable running 2–3 projects in parallel without dropping quality or deadlines.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div><h4>Direct communication</h4><p>No middlemen, no delays — you talk directly to the person building your project.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band soft" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2 class="section-title">From idea to launch</h2>
+      </div>
+      <div class="process-row reveal">
+        <div class="proc-card">
+          <div class="proc-step">01</div>
+          <h4>Discovery Call</h4>
+          <p>We talk through your idea, goals, and requirements.</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-step">02</div>
+          <h4>Proposal & Timeline</h4>
+          <p>You get a clear scope, cost, and delivery timeline before anything starts.</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-step">03</div>
+          <h4>Build & Updates</h4>
+          <p>Regular progress updates as your project comes to life, step by step.</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-step">04</div>
+          <h4>Launch & Support</h4>
+          <p>Your project goes live, with support after launch when you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <div class="wrap cta-inner reveal">
+      <h2>If you have a dream, <span class="hl">I'm here to build it.</span></h2>
+      <p>Tell me about your project — no forms, no gatekeeping. Just a direct conversation about what you want to build.</p>
+      <div class="cta-ctas">
+        <a href="mailto:kumawatmotilal0035@gmail.com" class="btn btn-warm">kumawatmotilal0035@gmail.com</a>
+        <a href="tel:7874028263" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.3); color:#fff;">+91 78740 28263</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">© 2026 Kumawat Motilal · Freelance Full-Stack Developer · Gandhinagar, Gujarat</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
